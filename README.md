@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Threadline client
 
-## Getting Started
+The Threadline frontend is a Next.js 16 App Router application for authentication, project ownership, and runtime investigation workflows. The current implementation covers the shared foundation, Keycloak authentication, registration and activation states, the contextual projects workspace, project-scoped flow browsing, and core reconstructed-flow investigation.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 22+
+- pnpm 10+
+- The Threadline FastAPI backend
+- A Keycloak realm with the public browser client `threadline-web`
+
+The Keycloak client must allow the frontend origin and callback URLs used locally, including `http://localhost:3000/*`.
+
+## Local setup
+
+1. Install dependencies:
+
+   ```bash
+   pnpm install
+   ```
+
+2. Copy the environment template and adjust it for your services:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Start the frontend:
+
+   ```bash
+   pnpm dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000). Protected routes redirect to `/login`; the login action hands off to Keycloak with Authorization Code Flow and PKCE.
+
+Browser API requests use the same-origin `/api/v1` path. Next.js rewrites that path to `THREADLINE_API_PROXY_TARGET`, which keeps the frontend compatible with the current FastAPI app without requiring browser CORS access.
+
+Access and refresh tokens stay in the in-memory `keycloak-js` instance. Do not add a Keycloak client secret or token values to any `NEXT_PUBLIC_*` variable.
+
+## Verification
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm test
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API types
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The committed API schema types were generated from the backend OpenAPI document:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm exec openapi-typescript http://localhost:8000/openapi.json -o lib/api/types/schema.ts
+```
 
-## Learn More
+The generated file is not edited by hand. Feature API modules use these contracts and all HTTP requests pass through `lib/api/client.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Navigation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/login` — Keycloak sign-in handoff
+- `/register` — Threadline registration API
+- `/activation-pending` — activation instructions
+- `/projects?selected={publicProjectId}` — owned projects, reconstructed flows, and project setup
+- `/projects/{projectId}/flows/{flowId}` — reconstructed request summary, operation hierarchy, and contextual operation inspection
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [docs/frontend-implementation.md](docs/frontend-implementation.md) for the architecture and Stitch-screen mapping.
