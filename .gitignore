@@ -43,3 +43,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local configuration, credentials, and generated files
+.envrc
+.aws/
+.ssh/
+.netrc
+.npmrc
+.pypirc
+credentials.json
+credentials.yaml
+credentials.yml
+service-account*.json
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+dist/

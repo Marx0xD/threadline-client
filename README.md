@@ -65,3 +65,12 @@ The generated file is not edited by hand. Feature API modules use these contract
 - `/projects/{projectId}/flows/{flowId}` — reconstructed request summary, operation hierarchy, and contextual operation inspection
 
 See [docs/frontend-implementation.md](docs/frontend-implementation.md) for the architecture and Stitch-screen mapping.
+
+
+## Threadline repositories
+
+- [Backend](https://github.com/Marx0xD/threadline-backend)
+- [Python SDK](https://github.com/Marx0xD/threadline-python-sdk)
+- [Client](https://github.com/Marx0xD/threadline-client)
+- [Source CLI](https://github.com/Marx0xD/threadline-source)
+- [Demo application](https://github.com/Marx0xD/threadline-demo-test-app)
